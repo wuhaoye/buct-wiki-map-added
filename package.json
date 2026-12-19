@@ -3,10 +3,11 @@
   "type": "module",
   "version": "0.0.1",
   "scripts": {
-    "dev": "astro dev",
-    "dev:cloudflare": "bash scripts/fetch-content.sh && node --env-file=.env scripts/generate-contributors.mjs && astro dev",
-    "start": "astro dev",
-    "build": "astro build",
+    "content:clone": "git clone --single-branch --branch main https://github.com/BUCT-WIKI/buct-wiki-content.git src/content/docs/content",
+    "dev": "node scripts/generate-contributors.mjs --local && astro dev",
+    "dev:cloudflare": "node --env-file=.env scripts/generate-contributors.mjs && astro dev",
+    "start": "node scripts/generate-contributors.mjs --local && astro dev",
+    "build": "node scripts/generate-contributors.mjs --local && astro build",
     "build:cloudflare": "bash scripts/fetch-content.sh && node scripts/generate-contributors.mjs && astro build",
     "preview": "astro preview",
     "astro": "astro"

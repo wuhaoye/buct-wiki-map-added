@@ -3,6 +3,39 @@
 ## 简介
 Buct Wiki是一个由北京化工大学（Beijing University of Chemistry Technology）学生网络中心（SNC, Student Network Center）社团成员自主维护的百科网站。
 
+## Windows 本地开发
+
+在仓库根目录使用 PowerShell。首次安装需要 Git、uv 和网络连接。
+脚本通过 nodeenv 将 Node.js 24.21.0 和 pnpm 10.33.0 安装到项目的
+`.venv`，按锁文件安装依赖，不会更改全局 Node.js。
+
+```powershell
+.\local.cmd setup
+.\local.cmd content:clone
+.\local.cmd dev
+```
+
+只开发网站框架时可以跳过 `content:clone`。该命令仅用于首次克隆正文，
+已有正文时直接运行 `.\local.cmd dev`。按 Ctrl+C 停止服务。
+需要更新正文时先检查并保存正文仓库的修改，再执行
+`git -C src/content/docs/content pull --ff-only`。
+
+```powershell
+.\local.cmd build
+.\local.cmd preview
+```
+
+已配好 Node.js 和 pnpm 的环境也可以直接运行 `pnpm install --frozen-lockfile`、
+`pnpm content:clone`、`pnpm dev` 和 `pnpm build`。
+
+本地启动和构建从正文 Git 历史生成编辑者和修改日期，不需要 GitHub Token。
+没有正文仓库时生成空元数据。需要 GitHub 头像时先克隆正文，复制
+`.env.example` 为 `.env` 并填写 `GITHUB_TOKEN`，运行 `pnpm dev:cloudflare`。
+开发模式跳过阅读量和反馈写入，静态预览也不提供 Cloudflare Functions。
+
+**部署注意** `pnpm build:cloudflare` 会重新拉取并替换正文目录，仅在
+可丢弃的构建环境使用，避免覆盖未提交的正文。
+
 # 文档规范
 
 ## MarkDown规范
